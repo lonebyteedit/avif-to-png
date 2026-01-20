@@ -1,0 +1,76 @@
+---
+import '@/styles/global.css';
+import HeaderSimple from '@/components/Header/HeaderSimple.astro';
+import Footer from '@/components/Footer/Footer.tsx';
+import LegalDoc from '@/components/Legal/Legal.tsx';
+import { getTranslations } from '@/i18n/utils.ts';
+import GoogleAnalytics from '@/components/GoogleAnalytics/GoogleAnalytics.astro';
+
+const t = getTranslations('en'); // Get english translations for header
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+    <head>
+        <GoogleAnalytics />
+        <script is:inline>
+            (function () {
+                try {
+                    const theme = localStorage.getItem('theme');
+                    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                        document.documentElement.classList.add('dark-mode');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <title>Privacy Policy - AVIF TO PNG</title>
+        <meta name="description" content="Privacy Policy for avif-to-png.org, the free and private online image conversion tool." />
+    </head>
+    <body>
+        <div class="container">
+            <HeaderSimple themeToggleTitle={t.static.themeToggle_title} />
+            <main>
+                <LegalDoc title="Privacy Policy">
+                    <h2>1. Our Commitment to Privacy</h2>
+                    <p>Welcome to avif-to-png.org (referred to as "we," "our," or "us"). Your privacy is important to us. This document outlines our policies regarding the information we handle when you utilize our website and its services.</p>
+                    <p>Our fundamental approach is privacy-centric. The image conversion tool we provide operates exclusively within your web browser. <strong>This means your images are never uploaded, saved, or sent to our servers.</strong></p>
+
+                    <h2>2. Data We Don't Collect</h2>
+                    <p>When you use our image processing service, every operation is performed locally on your own computer inside your browser. We do not access, gather, or retain any of the following:</p>
+                    <ul>
+                        <li>The images you select for processing.</li>
+                        <li>Any information that is part of your images.</li>
+                        <li>Any personally identifiable information that your images may contain.</li>
+                    </ul>
+
+                    <h2>3. Data We Do Collect</h2>
+                    <p>To enhance our website and the services we offer, we may gather some non-personally identifiable information. This consists of:</p>
+                    <ul>
+                        <li><strong>Usage Analytics:</strong> We may employ privacy-conscious analytics to gather anonymous data about website traffic, such as visitor counts, page views, and feature interactions. This information is aggregated and does not personally identify you.</li>
+                        <li><strong>Device Information:</strong> We might collect anonymous technical details like your browser version, OS, and device category to maintain compatibility and improve our service.</li>
+                    </ul>
+
+                    <h2>4. Use of Cookies and Local Storage</h2>
+                    <p>Our site uses your browser's <code>localStorage</code> for basic features, like remembering your selected theme (dark or light). This data remains on your device and is never sent to our servers.</p>
+
+                    <h2>5. External Links and Third Parties</h2>
+                    <p>Our site may include links to external websites. We do not have control over the privacy measures of these other sites. We recommend that you are mindful when you navigate away from our website and review the privacy policies of any other site that may collect personal data.</p>
+
+                    <h2>6. Security of Your Data</h2>
+                    <p>Because we don't gather or keep your files, you are in control of your images' security. All processing occurs on your device, which removes the possibility of a data breach on our side concerning your files.</p>
+
+                    <h2>7. Updates to This Policy</h2>
+                    <p>This Privacy Policy may be revised periodically. Any modifications will be communicated by publishing the updated Privacy Policy here. We suggest you check this policy from time to time for any updates.</p>
+
+                    <h2>8. How to Contact Us</h2>
+                    <p>For any inquiries regarding this Privacy Policy, feel free to reach out to us at: contact@avif-to-png.org</p>
+                    <p><em>Last updated: November 4, 2025</em></p>
+                </LegalDoc>
+            </main>
+            <Footer />
+        </div>
+    </body>
+</html>

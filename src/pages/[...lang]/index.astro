@@ -1,0 +1,80 @@
+---
+import '../../styles/global.css';
+import Footer from '@/components/Footer/Footer.tsx';
+import Header from '@/components/Header/Header.astro';
+import App from '@/components/App.tsx';
+import Description from '@/components/Description/Description.tsx';
+import HowToGuide from '@/components/HowToGuide/HowToGuide.tsx';
+import FeatureDeepDive from '@/components/FeatureDeepDive/FeatureDeepDive.tsx';
+import UseCases from '@/components/UseCases/UseCases.tsx';
+import { getTranslations } from '@/i18n/utils.ts';
+import { LANGUAGE_LIST, type SupportedLocale, defaultLocale } from '@/i18n/languageList.ts';
+import GoogleAnalytics from '@/components/GoogleAnalytics/GoogleAnalytics.astro';
+export function getStaticPaths() {
+    return LANGUAGE_LIST.map((lang) => ({
+        params: { lang: lang.code === defaultLocale ? undefined : lang.code },
+    }));
+}
+
+const { lang } = Astro.params;
+const currentLocale: SupportedLocale = lang && LANGUAGE_LIST.some((l) => l.code === lang) ? (lang as SupportedLocale) : defaultLocale;
+const translations = getTranslations(currentLocale);
+let { static: staticTexts, interactive: interactiveTexts } = translations;
+
+function shuffleObject<T extends Record<string, any>>(obj: T): T {
+    const keys = Object.keys(obj) as Array<keyof T>;
+
+    for (let i = keys.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [keys[i], keys[j]] = [keys[j], keys[i]];
+    }
+
+    const newObj = {} as T;
+    for (const key of keys) {
+        newObj[key] = obj[key];
+    }
+
+    return newObj;
+}
+
+interactiveTexts = shuffleObject(interactiveTexts);
+// console.log('interactiveTexts', interactiveTexts);
+---
+
+<!doctype html>
+<html lang={staticTexts.index_lang} dir={staticTexts.index_dir}>
+    <head>
+        <GoogleAnalytics />
+        <script is:inline>
+            (function () {
+                try {
+                    const theme = localStorage.getItem('theme');
+                    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                        document.documentElement.classList.add('dark-mode');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <title>{staticTexts.index_title}</title>
+        <meta name="keywords" content={staticTexts.index_keywords} />
+        <meta name="description" content={staticTexts.index_description} />
+
+        <link rel="canonical" href={Astro.url.href} />
+        {LANGUAGE_LIST.map((lang) => <link rel="alternate" hreflang={lang.code} href={new URL(lang.code === defaultLocale ? '/' : `/${lang.code}/`, Astro.site).href} />)}
+        <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
+    </head>
+    <body>
+        <div class="container">
+            <Header themeToggleTitle={staticTexts.themeToggle_title} />
+            <Description text={staticTexts.whatIsThis} />
+            <App interactiveTexts={interactiveTexts} client:load />
+            <HowToGuide texts={staticTexts.howToGuide} />
+            <FeatureDeepDive texts={staticTexts.featureDeepDive} />
+            <UseCases texts={staticTexts.useCases} />
+            <Footer />
+        </div>
+    </body>
+</html>

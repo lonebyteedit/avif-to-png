@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avif-to-png.org/sitemap-0.xml

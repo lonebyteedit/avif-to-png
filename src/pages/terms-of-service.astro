@@ -1,0 +1,71 @@
+---
+import '@/styles/global.css';
+import HeaderSimple from '@/components/Header/HeaderSimple.astro';
+import Footer from '@/components/Footer/Footer.tsx';
+import LegalDoc from '@/components/Legal/Legal.tsx';
+import { getTranslations } from '@/i18n/utils.ts';
+import GoogleAnalytics from '@/components/GoogleAnalytics/GoogleAnalytics.astro';
+
+const t = getTranslations('en'); // Get english translations for header
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+    <head>
+        <GoogleAnalytics />
+        <script is:inline>
+            (function () {
+                try {
+                    const theme = localStorage.getItem('theme');
+                    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                        document.documentElement.classList.add('dark-mode');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <title>Terms of Service - AVIF TO PNG</title>
+        <meta name="description" content="Terms of Service for avif-to-png.org, the free and private online image conversion tool." />
+    </head>
+    <body>
+        <div class="container">
+            <HeaderSimple themeToggleTitle={t.static.themeToggle_title} />
+            <main>
+                <LegalDoc title="Terms of Service">
+                    <h2>1. Agreement to Terms</h2>
+                    <p>By using the avif-to-png.org website (the "Service"), you are agreeing to be bound by the following terms and conditions. If you disagree with any part of these terms, you must not use our Service.</p>
+
+                    <h2>2. Service Description</h2>
+                    <p>Our Service provides a web-based utility for image processing and conversion. All operations are executed locally within your browser, meaning no data or files are transmitted to our servers. This Service is offered free of charge and on an "as is" basis.</p>
+
+                    <h2>3. User Responsibilities</h2>
+                    <p>You commit to not using the Service for any illegal activities. You hold sole responsibility for the images you process via the Service and for confirming you possess the necessary legal rights to use and alter that content.</p>
+                    <p>Furthermore, you agree not to utilize the Service in a manner that could harm, disable, or otherwise negatively impact the Service or another user's ability to use it.</p>
+
+                    <h2>4. Ownership and Intellectual Property</h2>
+                    <p>The Service, along with its original content, features, and functionality (excluding content provided by users), is and will continue to be the sole property of avif-to-png.org and its licensors. Any content you process using the tool remains your property.</p>
+
+                    <h2>5. Warranty Disclaimer</h2>
+                    <p>The Service is offered "as is" and "as available." We make no warranties, either express or implied, and hereby disclaim all other warranties, including but not limited to, implied warranties of merchantability, fitness for a specific purpose, or non-infringement of intellectual property rights.</p>
+                    <p>We do not guarantee that the Service will be continuous, punctual, secure, or without errors.</p>
+
+                    <h2>6. Liability Limitations</h2>
+                    <p>Under no circumstances will avif-to-png.org or its affiliates be liable for any damages (including, but not limited to, damages for data loss, profit loss, or business interruption) resulting from the use or inability to use the materials on our site, even if we have been advised of the potential for such damage.</p>
+
+                    <h2>7. Modifications to These Terms</h2>
+                    <p>We hold the right, at our exclusive discretion, to alter or substitute these Terms whenever necessary. We will inform you of any revisions by publishing the updated Terms of Service on this page. Your continued use of the Service following such modifications signifies your acceptance of the revised Terms.</p>
+
+                    <h2>8. Jurisdiction</h2>
+                    <p>These terms are governed and interpreted in accordance with the laws of the jurisdiction in which the website owner resides. You irrevocably agree to the exclusive jurisdiction of the courts in that state or location.</p>
+
+                    <h2>9. Contact Information</h2>
+                    <p>Should you have any questions regarding these Terms, please get in touch with us at: contact@avif-to-png.org</p>
+                    <p><em>Last updated: November 4, 2025</em></p>
+                </LegalDoc>
+            </main>
+            <Footer />
+        </div>
+    </body>
+</html>
